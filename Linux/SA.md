@@ -1,4 +1,3 @@
-
 ---
 ## Shell info and active flags
 
@@ -10,17 +9,17 @@ printf '%s\n' "$BASH_VERSION" "$0" "$-"
 | :--: | ----------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
 | `a`  | allexport   | `set -a`                      | `set +a` | Export every variable and function you create or change                                                       |
 | `b`  | notify      | `set -b`                      | `set +b` | Report finished background jobs immediately, not at the next prompt                                           |
-| `c`  | (status)    | `bash -c '…'`                 | —        | Commands came from a `-c` string                                                                              |
+| `c`  | (status)    | `bash -c '…'`                 |          | Commands came from a `-c` string                                                                              |
 | `e`  | errexit     | `set -e`                      | `set +e` | Exit as soon as any command fails                                                                             |
 | `f`  | noglob      | `set -f`                      | `set +f` | Don't expand wildcards (`*`, `?`, `[...]`)                                                                    |
 | `h`  | hashall     | `set -h`                      | `set +h` | Remember where commands live in `PATH`                                                                        |
-| `i`  | (status)    | interactive start / `bash -i` | —        | Interactive shell                                                                                             |
+| `i`  | (status)    | interactive start / `bash -i` |          | Interactive shell                                                                                             |
 | `k`  | keyword     | `set -k`                      | `set +k` | `VAR=value` anywhere on a command line goes into the command's environment                                    |
 | `m`  | monitor     | `set -m`                      | `set +m` | Job control: Ctrl-Z, `fg`, `bg`, job status messages                                                          |
 | `n`  | noexec      | `set -n`                      | `set +n` | Read commands without running them (syntax check; ignored at a prompt)                                        |
 | `p`  | privileged  | `set -p`                      | `set +p` | Ignore `ENV`/`BASH_ENV` and functions from the environment; automatic when real and effective user IDs differ |
-| `r`  | (status)    | `bash -r` / `rbash`           | —        | Restricted shell                                                                                              |
-| `s`  | (status)    | `bash -s` / interactive start | —        | Commands read from standard input                                                                             |
+| `r`  | (status)    | `bash -r` / `rbash`           |          | Restricted shell                                                                                              |
+| `s`  | (status)    | `bash -s` / interactive start |          | Commands read from standard input                                                                             |
 | `t`  | onecmd      | `set -t`                      | `set +t` | Exit after reading and running one command                                                                    |
 | `u`  | nounset     | `set -u`                      | `set +u` | Treat an unset variable as an error                                                                           |
 | `v`  | verbose     | `set -v`                      | `set +v` | Print each input line as it's read                                                                            |
@@ -71,13 +70,13 @@ printf '%s\n' "$BASH_VERSION" "$0" "$-"
 
 **Interpret**
 
-- **login user** — the original human. `loginuid` survives `su`/`sudo`, so `root` with `login user : alice (uid 30033)` means alice escalated. **`unset`** means no PAM login: a service, cron job, or container process — _not_ an interactive operator.
-- **namespace** — `initial user namespace (real host identity)` is true host root. `user namespace; uid 0 here is uid N on the host` means this "root" is unprivileged on the host (rootless container / `unshare -r`); its power stops at the namespace boundary.
-- **caps** — effective capabilities. `all 41` is unconfined root; a partial list is the real power regardless of the name "root"; `none` = uid 0 in name only.
-- **bounding** — `reduced` caps a ceiling on what can ever be gained; the signature of a container.
-- **confinement** — `seccomp=filter` means syscalls are filtered; `no_new_privs=1` blocks gaining privileges through exec (set-uid binaries won't help).
+- **login user**: the original human. `loginuid` survives `su`/`sudo`, so `root` with `login user : alice (uid 30033)` means alice escalated. **`unset`** means no PAM login: a service, cron job, or container process, _not_ an interactive operator.
+- **namespace**: `initial user namespace (real host identity)` is true host root. `user namespace; uid 0 here is uid N on the host` means this "root" is unprivileged on the host (rootless container / `unshare -r`); its power stops at the namespace boundary.
+- **caps**: effective capabilities. `all 41` is unconfined root; a partial list is the real power regardless of the name "root"; `none` = uid 0 in name only.
+- **bounding**: `reduced` caps a ceiling on what can ever be gained; the signature of a container.
+- **confinement**: `seccomp=filter` means syscalls are filtered; `no_new_privs=1` blocks gaining privileges through exec (set-uid binaries won't help).
 
-**Flags** — a real person named in `login user` on a root shell = an escalation happened; `namespace: user namespace` = your "root" is weaker than it looks; `seccomp=filter` / `no_new_privs=1` = a sandbox.
+**Flags**: a real person named in `login user` on a root shell = an escalation happened; `namespace: user namespace` = your "root" is weaker than it looks; `seccomp=filter` / `no_new_privs=1` = a sandbox.
 
 
 
@@ -104,12 +103,12 @@ while IFS= read -r l || [[ -n $l ]]; do printf '%s\n' "$l"; done < /proc/cmdline
 
 **Interpret**
 
-- Per interface: `state` (UP/DOWN/UNKNOWN — `lo` is always UNKNOWN), `mtu`, `ether` (MAC), then each `inet`/`inet6` address with prefix length.
-- `RX`/`TX` counters show whether an interface actually carries traffic — an address on a quiet interface may be unused.
+- Per interface: `state` (UP/DOWN/UNKNOWN; `lo` is always UNKNOWN), `mtu`, `ether` (MAC), then each `inet`/`inet6` address with prefix length.
+- `RX`/`TX` counters show whether an interface actually carries traffic; an address on a quiet interface may be unused.
 - `default via` is the gateway and the interface that reaches it.
 - `dns` lines are the resolvers.
 
-**Flags** — an odd MTU (e.g. `1400`) often means an overlay/VPN/cloud fabric; multiple UP interfaces in different subnets = the host is **multi-homed**; a gateway/DNS in an interesting range hints at the surrounding network.
+**Flags**: an odd MTU (e.g. `1400`) often means an overlay/VPN/cloud fabric; multiple UP interfaces in different subnets = the host is **multi-homed**; a gateway/DNS in an interesting range hints at the surrounding network.
 
 3b. Every namespace (root)
 
@@ -120,9 +119,9 @@ while IFS= read -r l || [[ -n $l ]]; do printf '%s\n' "$l"; done < /proc/cmdline
 ```
 
 
-**Interpret** — output is grouped under `=== network namespace of pid N (comm) ===` headers. The first block is your own shell's namespace; extra blocks are **separate network stacks on the same host** — almost always containers.
+**Interpret**: output is grouped under `=== network namespace of pid N (comm) ===` headers. The first block is your own shell's namespace; extra blocks are **separate network stacks on the same host**: almost always containers.
 
-**Flags** — each additional namespace is another host sharing the kernel; its addresses, gateways and DNS describe an internal network invisible to the standard-user command.
+**Flags**: each additional namespace is another host sharing the kernel; its addresses, gateways and DNS describe an internal network invisible to the standard-user command.
 
 
 ## Connections and listeners
@@ -147,14 +146,14 @@ bash
 
 **Reads** `/proc/net/{tcp,tcp6,udp,udp6}`, and `/proc/<pid>/fd` + `/proc/<pid>/fdinfo` **for your own processes only**.
 
-**Interpret** — columns: `Proto`, `Local Address`, `Foreign Address`, `State`, `User`, `PID/Program`.
+**Interpret**: the columns are `Proto`, `Local Address`, `Foreign Address`, `State`, `User`, `PID/Program`.
 
 - **State** `LISTEN` = a service waiting; `ESTABLISHED` = a live connection. UDP shows `ESTABLISHED` only if the socket is connected.
 - **Local Address** `0.0.0.0:port` / `[::]:port` = listening on all interfaces (network-reachable); `127.0.0.1:port` = localhost only.
-- **User** is the socket owner from the `/proc/net` table — available even when you cannot see the process.
+- **User** is the socket owner from the `/proc/net` table, available even when you cannot see the process.
 - **PID/Program** shows `-` for sockets your user does not own.
 
-**Flags** — a service on `0.0.0.0` is externally reachable; one on `127.0.0.1` is local-only (often an admin port); an ESTABLISHED link to an unexpected remote is worth tracing to its owner.
+**Flags**: a service on `0.0.0.0` is externally reachable; one on `127.0.0.1` is local-only (often an admin port); an ESTABLISHED link to an unexpected remote is worth tracing to its owner.
 
 ### 4b. Root
 
@@ -182,11 +181,11 @@ text
 Proto Local Address                  Foreign Address                State       User       PID/Program\ntcp   127.0.0.1:42051                0.0.0.0:*                      LISTEN      root       376/environment-man\ntcp   0.0.0.0:2024                   0.0.0.0:*                      LISTEN      root       -\ntcp   127.0.0.1:35909                0.0.0.0:*                      LISTEN      root       411/claude
 ```
 
-**Interpret** — same columns, but now **every** socket maps to its owning `PID/Program` because root can read all of `/proc/<pid>/fd`.
+**Interpret**: same columns, but now **every** socket maps to its owning `PID/Program` because root can read all of `/proc/<pid>/fd`.
 
 **Flags**
 
-- A `-` in the PID column **even as root** means the owning process is outside your view — classically a socket held in **another namespace/container**, or a kernel socket. The `:2024` line above is exactly that.
+- A `-` in the PID column **even as root** means the owning process is outside your view, classically a socket held in **another namespace/container**, or a kernel socket. The `:2024` line above is exactly that.
 - Cross-reference each `LISTEN` with Step 5 to name the service; an unexplained listener is the highest-value finding.
 
 > [!note] When PID/Program is empty for everything If **all** rows show `-`, the kernel lacks the fdinfo `ino:` field (pre-5.14). The command prints a one-line notice. Addresses/states/users are still accurate; only process attribution is lost.
@@ -209,11 +208,11 @@ Proto Local Address                  Foreign Address                State       
 
 - **S** process state: `R` running, `S` sleeping, `D` uninterruptible (usually I/O), `Z` zombie, `T` stopped, `I` idle kernel thread.
 - **TTY** controlling terminal (`pts/N`), or `?` for none (daemon, kernel thread, or a session you can't see).
-- **TIME** cumulative CPU time — high values flag CPU-heavy processes.
+- **TIME** cumulative CPU time; high values flag CPU-heavy processes.
 - **CMD** full command line; `[name]` in brackets = a kernel thread (no userland cmdline).
 - **PPID** lets you rebuild the tree: who launched what.
 
-**Flags** — a trailing note **`/proc is mounted with hidepid=…`** means you are not seeing other users' processes; a shell/interpreter (`bash`, `python`, `nc`) on a `pts/N` you don't own = **another interactive session** (go to Step 6); a listener PID from Step 4 appears here with its full command line; secrets sometimes sit in CMD (passwords as arguments).
+**Flags**: a trailing note **`/proc is mounted with hidepid=…`** means you are not seeing other users' processes; a shell/interpreter (`bash`, `python`, `nc`) on a `pts/N` you don't own = **another interactive session** (go to Step 6); a listener PID from Step 4 appears here with its full command line; secrets sometimes sit in CMD (passwords as arguments).
 
 
 ### 5b. Root (adds FDS, CAPS, CWD)
@@ -223,13 +222,10 @@ Proto Local Address                  Foreign Address                State       
 ```
 
 
-**Interpret** — three root-only columns on top of 5a:
+**Interpret**: three root-only columns on top of 5a:
 
 - **FDS** open file-descriptor count. Very high = a busy server holding many files/sockets; `0` is typical of kernel threads.
-- **CAPS** `full` / `part` / `-` — the capability posture of each process. A `part`/`full` **non-root** service is a more interesting target than a plain unprivileged one.
+- **CAPS** `full` / `part` / `-`: the capability posture of each process. A `part`/`full` **non-root** service is a more interesting target than a plain unprivileged one.
 - **CWD** working directory, or `(deleted)` if that directory was removed (process may be hiding, or its deploy dir was cleaned). CWD often reveals **where an application lives** on disk.
 
-**Flags** — a non-root user running a `full`/`part`-capability process; a CWD in `/tmp`, `/dev/shm` or `(deleted)`; a high-`FDS` server whose CWD points at an app directory worth reading.
-
-
-
+**Flags**: a non-root user running a `full`/`part`-capability process; a CWD in `/tmp`, `/dev/shm` or `(deleted)`; a high-`FDS` server whose CWD points at an app directory worth reading.
